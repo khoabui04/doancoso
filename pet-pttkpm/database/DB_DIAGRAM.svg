@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400">
+  <defs>
+    <style>
+      .bg { fill: #f7fafc; }
+      .box { fill: #ffffff; stroke: #2563eb; stroke-width: 2; rx: 10; ry: 10; }
+      .title { font: 700 20px Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 500 14px Arial, sans-serif; fill: #334155; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .legend { font: 600 14px Arial, sans-serif; fill: #1e293b; }
+      .pk { fill: #dbeafe; }
+      .domain { fill: #ecfeff; stroke: #0891b2; }
+      .fin { fill: #fef3c7; stroke: #b45309; }
+      .ops { fill: #ede9fe; stroke: #6d28d9; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2200" height="1400"/>
+  <text x="40" y="48" class="title">Pet Clinic Pro - Database ER Diagram (Image)</text>
+  <text x="40" y="76" class="sub">Core entities and foreign-key relationships</text>
+
+  <!-- Core identity -->
+  <rect class="box pk" x="60" y="120" width="280" height="90"/>
+  <text x="80" y="155" class="title">USERS</text>
+  <text x="80" y="182" class="sub">id (PK), email, role</text>
+
+  <rect class="box pk" x="420" y="120" width="280" height="90"/>
+  <text x="440" y="155" class="title">DOCTORS</text>
+  <text x="440" y="182" class="sub">id (PK/FK users.id)</text>
+
+  <rect class="box pk" x="780" y="120" width="300" height="90"/>
+  <text x="800" y="155" class="title">CUSTOMERS</text>
+  <text x="800" y="182" class="sub">id, user_id (FK users.id)</text>
+
+  <rect class="box domain" x="1160" y="120" width="280" height="90"/>
+  <text x="1180" y="155" class="title">PETS</text>
+  <text x="1180" y="182" class="sub">customer_id (FK customers.id)</text>
+
+  <rect class="box domain" x="1520" y="120" width="320" height="90"/>
+  <text x="1540" y="155" class="title">APPOINTMENTS</text>
+  <text x="1540" y="182" class="sub">pet_id, customer_id, veterinarian_id</text>
+
+  <rect class="box domain" x="1920" y="120" width="220" height="90"/>
+  <text x="1940" y="155" class="title">APPOINTMENT_REMINDERS</text>
+  <text x="1940" y="182" class="sub">appointment_id (FK)</text>
+
+  <!-- Medical domain -->
+  <rect class="box domain" x="1160" y="330" width="320" height="90"/>
+  <text x="1180" y="365" class="title">MEDICAL_RECORDS</text>
+  <text x="1180" y="392" class="sub">pet_id, appointment_id, veterinarian_id</text>
+
+  <rect class="box domain" x="1520" y="330" width="280" height="90"/>
+  <text x="1540" y="365" class="title">PRESCRIPTIONS</text>
+  <text x="1540" y="392" class="sub">medical_record_id, medicine_id</text>
+
+  <rect class="box domain" x="1880" y="330" width="260" height="90"/>
+  <text x="1900" y="365" class="title">CAMERA_STREAMS</text>
+  <text x="1900" y="392" class="sub">pet_id (FK pets.id)</text>
+
+  <!-- Inventory / stock -->
+  <rect class="box ops" x="60" y="560" width="300" height="90"/>
+  <text x="80" y="595" class="title">INVENTORY</text>
+  <text x="80" y="622" class="sub">id, code, stock, min_stock</text>
+
+  <rect class="box ops" x="420" y="560" width="280" height="90"/>
+  <text x="440" y="595" class="title">STOCK_BATCHES</text>
+  <text x="440" y="622" class="sub">inventory_id (FK)</text>
+
+  <!-- Billing -->
+  <rect class="box fin" x="860" y="560" width="280" height="90"/>
+  <text x="880" y="595" class="title">INVOICES</text>
+  <text x="880" y="622" class="sub">customer_id, appointment_id</text>
+
+  <rect class="box fin" x="1220" y="560" width="280" height="90"/>
+  <text x="1240" y="595" class="title">INVOICE_ITEMS</text>
+  <text x="1240" y="622" class="sub">invoice_id, inventory_id</text>
+
+  <rect class="box fin" x="1580" y="560" width="260" height="90"/>
+  <text x="1600" y="595" class="title">PAYMENTS</text>
+  <text x="1600" y="622" class="sub">invoice_id (FK)</text>
+
+  <!-- Scheduling -->
+  <rect class="box ops" x="60" y="790" width="300" height="90"/>
+  <text x="80" y="825" class="title">DOCTOR_SHIFTS</text>
+  <text x="80" y="852" class="sub">veterinarian_id (FK users.id)</text>
+
+  <!-- Relations -->
+  <path class="line" d="M340 165 L420 165"/>
+  <path class="line" d="M340 165 L780 165"/>
+  <path class="line" d="M1080 165 L1160 165"/>
+  <path class="line" d="M1440 165 L1520 165"/>
+  <path class="line" d="M1840 165 L1920 165"/>
+
+  <path class="line" d="M940 210 L940 300 L1160 300 L1160 330"/>
+  <path class="line" d="M1680 210 L1680 300 L1680 330"/>
+  <path class="line" d="M1300 420 L1300 520 L1240 520 L1240 560"/>
+  <path class="line" d="M1660 420 L1660 520 L2000 520 L2000 330"/>
+
+  <path class="line" d="M360 605 L420 605"/>
+  <path class="line" d="M340 605 L860 605"/>
+  <path class="line" d="M1140 605 L1220 605"/>
+  <path class="line" d="M1500 605 L1580 605"/>
+
+  <path class="line" d="M210 210 L210 530"/>
+  <path class="line" d="M210 210 L210 760"/>
+  <path class="line" d="M1540 165 L1040 165 L1040 560"/>
+
+  <!-- Legend -->
+  <rect class="box" x="60" y="1010" width="760" height="280"/>
+  <text x="90" y="1050" class="title">Legend</text>
+
+  <rect class="box pk" x="90" y="1080" width="210" height="56"/>
+  <text x="108" y="1114" class="legend">Identity / Auth</text>
+
+  <rect class="box domain" x="330" y="1080" width="210" height="56"/>
+  <text x="348" y="1114" class="legend">Clinical Domain</text>
+
+  <rect class="box ops" x="570" y="1080" width="210" height="56"/>
+  <text x="588" y="1114" class="legend">Operations / Stock</text>
+
+  <rect class="box fin" x="90" y="1156" width="210" height="56"/>
+  <text x="108" y="1190" class="legend">Billing / Finance</text>
+
+  <text x="330" y="1190" class="sub">Arrow direction: parent table to child table via FK.</text>
+  <text x="330" y="1214" class="sub">Detailed fields/types are documented in shared/schema.ts and DB_DIAGRAM.md.</text>
+</svg>
+
